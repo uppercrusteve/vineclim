@@ -78,7 +78,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     report = subparsers.add_parser("report", help="与 compute 相同，便于语义化调用")
     _add_common_arguments(report)
-    report.add_argument("-o", "--outdir", type=Path, default=Path("vineclim-report"), help="输出目录")
+    report.add_argument(
+        "-o", "--outdir", type=Path, default=Path("vineclim-report"), help="输出目录"
+    )
 
     fetch = subparsers.add_parser("fetch", help="下载 NASA POWER 日值并转为 CSV")
     fetch.add_argument("--lat", type=float, required=True, help="纬度")
@@ -186,19 +188,12 @@ def _run_analysis(args: argparse.Namespace) -> int:
     if source_type == "power-grid":
         print("注意: POWER 网格值不是园地实测。")
     if correction:
-        print(
-            f"海拔订正（示意）: {correction.offset_c:+.2f} °C；"
-            "报告同时保留未订正与订正值。"
-        )
+        print(f"海拔订正（示意）: {correction.offset_c:+.2f} °C；报告同时保留未订正与订正值。")
     elif source_type == "power-grid":
         print("提示: 未启用海拔订正；可加 --station-elev/--grid-elev 查看订正前后值。")
     for path in written:
         print(f"  -> {path}")
-    insufficient = sum(
-        1
-        for row in result["rows"]
-        if row["status"] == "insufficient_data"
-    )
+    insufficient = sum(1 for row in result["rows"] if row["status"] == "insufficient_data")
     print(f"insufficient_data 条目: {insufficient}/{len(result['rows'])}")
     return 0
 

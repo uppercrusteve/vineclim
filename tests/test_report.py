@@ -25,9 +25,7 @@ def built(tmp_path: Path):
     for day in (2, 5, 9):
         rows[day - 1] = (f"2024-04-{day:02d}", None, None, 0.0)
     frame = make_frame(rows)
-    correction = ElevationCorrection(
-        station_elev_m=2200.0, grid_elev_m=3879.61, lapse_c_per_km=6.5
-    )
+    correction = ElevationCorrection(station_elev_m=2200.0, grid_elev_m=3879.61, lapse_c_per_km=6.5)
     result = compute_indices(frame, 28.55, years=[2024], correction=correction)
     context = ReportContext(
         input_path=tmp_path / "power_deqin.csv",

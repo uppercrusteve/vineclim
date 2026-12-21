@@ -53,7 +53,11 @@ def test_tmin_above_tmax_raises(tmp_path: Path):
 def test_unsorted_input_is_sorted(tmp_path: Path):
     path = write_csv(
         tmp_path / "unsorted.csv",
-        [("2024-01-03", 1.0, 2.0, 0.0), ("2024-01-01", 3.0, 4.0, 0.0), ("2024-01-02", 5.0, 6.0, 0.0)],
+        [
+            ("2024-01-03", 1.0, 2.0, 0.0),
+            ("2024-01-01", 3.0, 4.0, 0.0),
+            ("2024-01-02", 5.0, 6.0, 0.0),
+        ],
     )
     frame = load_csv(path)
     assert list(frame["date"].dt.strftime("%Y-%m-%d")) == ["2024-01-01", "2024-01-02", "2024-01-03"]

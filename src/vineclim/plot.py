@@ -110,7 +110,9 @@ def plot_annual_gdd(
             top = max(raw_value or 0.0, (corrected[index] if corrected else 0.0) or 0.0)
             axis.text(index, top + 8, "*", ha="center", va="bottom", color="#333333")
         elif raw_value is not None:
-            axis.text(index, raw_value + 8, f"{raw_value:.0f}", ha="center", va="bottom", fontsize=7)
+            axis.text(
+                index, raw_value + 8, f"{raw_value:.0f}", ha="center", va="bottom", fontsize=7
+            )
 
     axis.set_xticks(positions, [str(year) for year in years], rotation=45, ha="right")
     axis.set_ylabel("GDD10（°C·d）")
@@ -208,23 +210,37 @@ def plot_climatology(
         corrected_tmin = _monthly_mean(corrected_frame, "tmin_c")
         corrected_tmax = _monthly_mean(corrected_frame, "tmax_c")
         ax_temp.plot(
-            x, corrected_tmax, color="#b2182b", linestyle="--", linewidth=1.2, label="订正 Tmax（示意）"
+            x,
+            corrected_tmax,
+            color="#b2182b",
+            linestyle="--",
+            linewidth=1.2,
+            label="订正 Tmax（示意）",
         )
         ax_temp.plot(
-            x, corrected_tmin, color="#2166ac", linestyle="--", linewidth=1.2, label="订正 Tmin（示意）"
+            x,
+            corrected_tmin,
+            color="#2166ac",
+            linestyle="--",
+            linewidth=1.2,
+            label="订正 Tmin（示意）",
         )
     ax_temp.axhline(0, color="#777777", linewidth=0.7)
     ax_temp.set_ylabel("月平均气温（°C）")
-    ax_temp.set_title(
-        f"月气候概况 · 纬度 {latitude:.2f}° · {n_years} 年", loc="left", fontsize=12
-    )
+    ax_temp.set_title(f"月气候概况 · 纬度 {latitude:.2f}° · {n_years} 年", loc="left", fontsize=12)
     ax_temp.legend(frameon=False, ncol=2, fontsize=7, loc="upper left")
     _style(ax_temp)
 
     ax_rain.bar(x, precip, color="#4d9221", width=0.7)
     ax_rain.set_ylabel("平均降水量（mm/d）")
-    ax_rain.text(0.0, 1.01, "月中平均日降水（POWER 校正降水）", transform=ax_rain.transAxes,
-                 fontsize=8, color="#555555")
+    ax_rain.text(
+        0.0,
+        1.01,
+        "月中平均日降水（POWER 校正降水）",
+        transform=ax_rain.transAxes,
+        fontsize=8,
+        color="#555555",
+    )
     _style(ax_rain)
 
     frost = frame.assign(f=(frame["tmin_c"] < 0).astype(float)).dropna(subset=["tmin_c"])

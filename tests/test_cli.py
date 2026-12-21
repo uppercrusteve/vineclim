@@ -38,7 +38,14 @@ def test_compute_writes_all_outputs(input_path, tmp_path, capsys):
         ]
     )
     assert code == 0
-    for name in ("indices.json", "indices.csv", "report.md", "climatology.png", "annual-gdd.png", "frost-calendar.png"):
+    for name in (
+        "indices.json",
+        "indices.csv",
+        "report.md",
+        "climatology.png",
+        "annual-gdd.png",
+        "frost-calendar.png",
+    ):
         assert (out / name).is_file()
     captured = capsys.readouterr().out
     assert "完成" in captured
@@ -83,7 +90,16 @@ def test_compute_bad_latitude(input_path, tmp_path, capsys):
 
 def test_compute_requires_both_elevations(input_path, tmp_path, capsys):
     code = main(
-        ["compute", str(input_path), "--lat", "28", "--station-elev", "2200", "-o", str(tmp_path / "x")]
+        [
+            "compute",
+            str(input_path),
+            "--lat",
+            "28",
+            "--station-elev",
+            "2200",
+            "-o",
+            str(tmp_path / "x"),
+        ]
     )
     assert code == 2
     assert "同时" in capsys.readouterr().err
@@ -120,7 +136,19 @@ def test_fetch_refuses_existing_without_force(tmp_path, capsys):
     output = tmp_path / "data.csv"
     output.write_text("x", encoding="utf-8")
     code = main(
-        ["fetch", "--lat", "28", "--lon", "98", "--start", "2024", "--end", "2024", "-o", str(output)]
+        [
+            "fetch",
+            "--lat",
+            "28",
+            "--lon",
+            "98",
+            "--start",
+            "2024",
+            "--end",
+            "2024",
+            "-o",
+            str(output),
+        ]
     )
     assert code == 3
     assert "--force" in capsys.readouterr().err

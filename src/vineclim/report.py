@@ -68,13 +68,20 @@ def _metric_table(result: dict[str, Any], key: str, corrected: bool) -> list[str
     header = "| 年 | 未订正 | 有效天 n | 缺测 | 缺测比例 | 状态 |"
     separator = "|---:|---:|---:|---:|---:|---|"
     if corrected:
-        header = "| 年 | 未订正 | 订正（示意） | 有效天 n | 缺测 | 缺测比例 | 未订正状态 | 订正状态 |"
+        header = (
+            "| 年 | 未订正 | 订正（示意） | 有效天 n | 缺测 | 缺测比例 | 未订正状态 | 订正状态 |"
+        )
         separator = "|---:|---:|---:|---:|---:|---:|---|---|"
     lines = [header, separator]
     for year_entry in result["years"]:
         entry = year_entry["indices"][key]
-        cells = [_value(entry.get("value")), _value(entry.get("n_days"), 0), _value(entry.get("n_missing"), 0),
-                 _value(entry.get("missing_fraction"), 2), _status(entry.get("status", "ok"))]
+        cells = [
+            _value(entry.get("value")),
+            _value(entry.get("n_days"), 0),
+            _value(entry.get("n_missing"), 0),
+            _value(entry.get("missing_fraction"), 2),
+            _status(entry.get("status", "ok")),
+        ]
         if corrected:
             cells.insert(1, _value(entry.get("value_corrected")))
             cells.append(_status(entry.get("status_corrected", "ok")))
@@ -83,7 +90,9 @@ def _metric_table(result: dict[str, Any], key: str, corrected: bool) -> list[str
 
 
 def _climatology_table(result: dict[str, Any], corrected: bool) -> list[str]:
-    header = "| 指标 | 单位 | 多年均值（未订正） | 多年均值（订正） | 可用年数 | 缺测年数 | 指示性分级 |"
+    header = (
+        "| 指标 | 单位 | 多年均值（未订正） | 多年均值（订正） | 可用年数 | 缺测年数 | 指示性分级 |"
+    )
     separator = "|---|---:|---:|---:|---:|---:|---|"
     if not corrected:
         header = "| 指标 | 单位 | 多年均值（未订正） | 可用年数 | 缺测年数 | 指示性分级 |"
@@ -226,7 +235,8 @@ def build_report(result: dict[str, Any], context: ReportContext) -> str:
         "",
         "多年均值只使用状态为 `ok` 的年份。缺测年数包含数据未覆盖的年份。",
         "",
-        "## 6. 解释", "",
+        "## 6. 解释",
+        "",
     ]
     lines += _interpretation(result)
     lines += [
@@ -327,9 +337,7 @@ def build_document(result: dict[str, Any], context: ReportContext) -> dict[str, 
     }
 
 
-def write_indices_json(
-    result: dict[str, Any], context: ReportContext, path: str | Path
-) -> Path:
+def write_indices_json(result: dict[str, Any], context: ReportContext, path: str | Path) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     document = build_document(result, context)
@@ -369,9 +377,7 @@ def write_indices_csv(result: dict[str, Any], path: str | Path) -> Path:
     return path
 
 
-def write_report(
-    result: dict[str, Any], context: ReportContext, path: str | Path
-) -> Path:
+def write_report(result: dict[str, Any], context: ReportContext, path: str | Path) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(build_report(result, context), encoding="utf-8")

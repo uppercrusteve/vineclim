@@ -1398,8 +1398,5 @@
       "classification": "昼夜温差中等"
     }
   },
-  "disclaimers": [
-    "POWER 网格值不是园地实测",
-    "海拔订正是示意"
-  ]
+  "disclaimers": ["POWER 网格值不是园地实测", "海拔订正是示意"]
 }

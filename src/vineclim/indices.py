@@ -196,9 +196,7 @@ def hemisphere(latitude: float) -> str:
 
 
 def _month_window(year: int, months: set[int]) -> pd.Series:
-    dates = pd.to_datetime(
-        [f"{year:04d}-{month:02d}-01" for month in sorted(months)]
-    )
+    dates = pd.to_datetime([f"{year:04d}-{month:02d}-01" for month in sorted(months)])
     starts = dates
     # Build a boolean mask later from the frame; this helper returns the
     # calendar month/year pairs for the requested year.
@@ -337,7 +335,12 @@ def _compute_for_frame(
             values = _daily_series(key, sub, latitude)
             if key in ("hot_days_35c",):
                 valid = sub["tmax_c"].notna()
-            elif key in ("cold_night_index", "frost_days", "spring_frost_days", "autumn_frost_days"):
+            elif key in (
+                "cold_night_index",
+                "frost_days",
+                "spring_frost_days",
+                "autumn_frost_days",
+            ):
                 valid = sub["tmin_c"].notna()
             else:
                 valid = sub["tmin_c"].notna() & sub["tmax_c"].notna()
@@ -360,9 +363,7 @@ def _compute_for_frame(
     return results
 
 
-def _merge_corrected(
-    raw: dict[str, Any], corrected: dict[str, Any] | None
-) -> dict[str, Any]:
+def _merge_corrected(raw: dict[str, Any], corrected: dict[str, Any] | None) -> dict[str, Any]:
     merged = dict(raw)
     if corrected is not None:
         merged["value_corrected"] = corrected["value"]

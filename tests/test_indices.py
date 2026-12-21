@@ -92,7 +92,9 @@ def test_missing_month_still_counts_against_the_calendar_window():
 
 
 def test_absent_months_mark_the_year_insufficient():
-    dates = [d for d in pd.date_range("2024-01-01", "2024-12-31", freq="D") if d.month not in (4, 5, 6)]
+    dates = [
+        d for d in pd.date_range("2024-01-01", "2024-12-31", freq="D") if d.month not in (4, 5, 6)
+    ]
     rows = [(d.strftime("%Y-%m-%d"), 10.0, 20.0, 0.0) for d in dates]
     result = compute(rows, latitude=45.0)
     gdd = entry(result, 2024, "gdd10")

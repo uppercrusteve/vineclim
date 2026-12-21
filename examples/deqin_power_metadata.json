@@ -1,9 +1,6 @@
 {
   "api_version": "v2.10.3",
-  "sources": [
-    "MERRA2",
-    "POWER"
-  ],
+  "sources": ["MERRA2", "POWER"],
   "fill_value": -999.0,
   "grid_elevation_m": 3879.61,
   "start": "20150101",

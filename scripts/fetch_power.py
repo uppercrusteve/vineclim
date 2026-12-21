@@ -36,7 +36,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--end", type=int, default=2025)
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, default=None, help="元数据 JSON 输出路径")
-    parser.add_argument("--retrieved", default=dt.date.today().isoformat(), help="检索日期 YYYY-MM-DD")
+    parser.add_argument(
+        "--retrieved", default=dt.date.today().isoformat(), help="检索日期 YYYY-MM-DD"
+    )
     parser.add_argument("--force", action="store_true")
     return parser
 

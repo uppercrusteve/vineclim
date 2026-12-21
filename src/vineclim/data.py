@@ -37,14 +37,14 @@ def load_csv(path: str | Path) -> pd.DataFrame:
     except (OSError, pd.errors.ParserError) as exc:
         raise DataError(f"无法读取 CSV: {exc}") from exc
     except UnicodeDecodeError as exc:
-        raise DataError(
-            "输入不是 UTF-8；请另存为 UTF-8（Excel：另存为 → CSV UTF-8）"
-        ) from exc
+        raise DataError("输入不是 UTF-8；请另存为 UTF-8（Excel：另存为 → CSV UTF-8）") from exc
 
     missing_columns = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
     if missing_columns:
         raise DataError(
-            "缺少必需列: " + ", ".join(missing_columns) + "。CSV 列必须为 date,tmin_c,tmax_c,precip_mm"
+            "缺少必需列: "
+            + ", ".join(missing_columns)
+            + "。CSV 列必须为 date,tmin_c,tmax_c,precip_mm"
         )
 
     if frame.empty:
@@ -71,7 +71,9 @@ def load_csv(path: str | Path) -> pd.DataFrame:
 
     duplicates = frame["date"].duplicated(keep=False)
     if duplicates.any():
-        dates = ", ".join(sorted({value.strftime("%Y-%m-%d") for value in frame.loc[duplicates, "date"]})[:5])
+        dates = ", ".join(
+            sorted({value.strftime("%Y-%m-%d") for value in frame.loc[duplicates, "date"]})[:5]
+        )
         raise DataError(f"存在重复日期: {dates}")
 
     both = frame["tmin_c"].notna() & frame["tmax_c"].notna()
